@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0ff;--bg2:#e4e0ff;--ink:#16133a;--mute:#5b5887;--card:#ffffff;--line:#d3cef5;--v:#6a4cf5;--c:#0fb5a6;--a:#e08a12;--r:#d93a5b;--glow:rgba(106,76,245,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d2b;--bg2:#1b1747;--ink:#f1efff;--mute:#a7a3d6;--card:#1d1950;--line:#37307a;--v:#8f78ff;--c:#2de0cf;--a:#ffb347;--r:#ff6b88;--glow:rgba(143,120,255,.35)}}
+:root[data-theme="dark"]{--bg:#0f0d2b;--bg2:#1b1747;--ink:#f1efff;--mute:#a7a3d6;--card:#1d1950;--line:#37307a;--v:#8f78ff;--c:#2de0cf;--a:#ffb347;--r:#ff6b88;--glow:rgba(143,120,255,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),var(--bg));color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;min-height:100vh}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font:800 1.1rem Sora,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;color:inherit;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.btn{background:var(--v);color:#fff;font-weight:700;box-shadow:0 8px 0 rgba(0,0,0,.18),0 14px 24px var(--glow);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ghost{border:1px solid var(--line);background:var(--card)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:36px 0 20px}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.8rem);line-height:1.05;letter-spacing:-.02em}
+.hero p{color:var(--mute);max-width:46ch;font-size:1.05rem}
+.scene{perspective:900px;height:260px;display:grid;place-items:center}
+.cube{--s:130px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:800 1.5rem Sora,sans-serif;font-style:normal;color:#fff;border-radius:18px;border:2px solid rgba(255,255,255,.35);backface-visibility:visible;opacity:.93}
+.cube i:nth-child(1){transform:translateZ(65px);background:var(--v)}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(65px);background:var(--c);color:#06231f}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(65px);background:var(--a);color:#2a1800}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(65px);background:var(--r)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(65px);background:#3d2fb3}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(65px);background:#0b8f84}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 24px;perspective:800px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transform:rotateX(8deg);transform-origin:bottom;box-shadow:0 18px 30px var(--glow)}
+.stat b{display:block;font:800 1.7rem Sora,sans-serif}
+.stat span{color:var(--mute);font-size:.9rem}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.bar input,.bar select{flex:1 1 220px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;perspective:1100px}
+.card{height:230px;transform-style:preserve-3d;transition:transform .12s ease-out}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 22px 36px var(--glow);display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.face h3{font-size:1.15rem;transform:translateZ(30px)}
+.roll{color:var(--mute);font-size:.88rem}
+.badge{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}
+.grade{font:800 2.8rem Sora,sans-serif;line-height:1;color:var(--v);transform:translateZ(50px)}
+.pill{padding:4px 10px;border-radius:99px;font-weight:700;font-size:.8rem}
+.pass{background:rgba(15,181,166,.18);color:var(--c)}
+.fail{background:rgba(217,58,91,.18);color:var(--r)}
+.marks{margin:10px 0;display:grid;gap:8px}
+.m{display:grid;grid-template-columns:50px 1fr 30px;gap:8px;align-items:center;font-size:.9rem}
+.m div{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.m div i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--c))}
+.acts{display:flex;gap:8px;margin-top:auto}
+.acts button{flex:1;padding:8px;border:1px solid var(--line)}
+.acts .del{color:var(--r)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 0}
+dialog{border:0;border-radius:22px;padding:0;background:var(--card);color:var(--ink);width:min(440px,92vw);box-shadow:0 40px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,8,34,.6);backdrop-filter:blur(4px)}
+dialog form{padding:22px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:.88rem;color:var(--mute)}
+label input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.err{color:var(--r);min-height:1.2em;font-size:.88rem;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.scene{height:200px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-25deg) rotateY(35deg)}.inner,.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo">StudentDesk</div><button class="ghost" id="theme" aria-label="Switch theme">Switch theme</button></nav>
+  <header class="hero">
+    <div>
+      <h1>Every student, every mark, in one place.</h1>
+      <p>Add students, enter marks for three subjects, and see grades and results instantly. Click a card to flip it and see the marks.</p>
+      <p><button class="btn" id="add">Add student</button></p>
+    </div>
+    <div class="scene" aria-hidden="true"><div class="cube"><i>A+</i><i>Java</i><i>DSA</i><i>DBMS</i><i>B</i><i>Pass</i></div></div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search by name or roll number" aria-label="Search students">
+    <select id="sort" aria-label="Sort students"><option value="name">Sort by name</option><option value="roll">Sort by roll number</option><option value="pct">Sort by percentage (high to low)</option></select>
+  </div>
+  <main class="grid" id="grid"></main>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="dt">Add student</h2>
+    <label>Roll number<input id="roll" required maxlength="12"></label>
+    <label>Full name<input id="name" required maxlength="40"></label>
+    <div class="row">
+      <label>Java<input id="java" type="number" min="0" max="100" required></label>
+      <label>DSA<input id="dsa" type="number" min="0" max="100" required></label>
+      <label>DBMS<input id="dbms" type="number" min="0" max="100" required></label>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" class="btn" id="save">Save student</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const KEY="sms_students_v1";
+const seed=[{roll:"CS101",name:"Aarav Sharma",java:92,dsa:88,dbms:95},{roll:"CS102",name:"Diya Nair",java:76,dsa:81,dbms:69},{roll:"CS103",name:"Rohan Gowda",java:58,dsa:49,dbms:62},{roll:"CS104",name:"Meera Iyer",java:97,dsa:94,dbms:91},{roll:"CS105",name:"Kabir Khan",java:33,dsa:45,dbms:52}];
+let list=load(),editing=null;
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return seed.slice()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function calc(s){const total=s.java+s.dsa+s.dbms,pct=total/3;const pass=Math.min(s.java,s.dsa,s.dbms)>=35;
+ const g=!pass?"F":pct>=90?"A+":pct>=80?"A":pct>=70?"B":pct>=60?"C":"D";return{total,pct,pass,g}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),sort=$("sort").value;
+  let v=list.filter(s=>s.name.toLowerCase().includes(q)||s.roll.toLowerCase().includes(q));
+  v.sort((a,b)=>sort==="pct"?calc(b).pct-calc(a).pct:a[sort].localeCompare(b[sort],undefined,{numeric:true}));
+  const all=list.map(calc),n=list.length;
+  const top=n?list.reduce((a,b)=>calc(b).pct>calc(a).pct?b:a):null;
+  $("stats").innerHTML=`<div class="stat"><b>${n}</b><span>Students</span></div><div class="stat"><b>${n?(all.reduce((a,x)=>a+x.pct,0)/n).toFixed(1):0}%</b><span>Class average</span></div><div class="stat"><b>${n?Math.round(all.filter(x=>x.pass).length/n*100):0}%</b><span>Pass rate</span></div><div class="stat"><b>${top?esc(top.name.split(" ")[0]):"-"}</b><span>Top scorer</span></div>`;
+  $("grid").innerHTML=v.length?v.map(s=>{const c=calc(s);
+   const m=(l,x)=>`<div class="m"><span>${l}</span><div><i style="width:${x}%"></i></div><b>${x}</b></div>`;
+   return `<div class="card" data-roll="${esc(s.roll)}"><div class="inner">
+   <div class="face"><span class="roll">${esc(s.roll)}</span><h3>${esc(s.name)}</h3><div class="badge"><div class="grade">${c.g}</div><div style="text-align:right"><div>${c.pct.toFixed(1)}%</div><span class="pill ${c.pass?"pass":"fail"}">${c.pass?"Pass":"Fail"}</span></div></div></div>
+   <div class="face back"><div class="marks">${m("Java",s.java)}${m("DSA",s.dsa)}${m("DBMS",s.dbms)}</div><div class="roll">Total ${c.total} / 300</div><div class="acts"><button data-a="edit">Edit</button><button class="del" data-a="del">Delete</button></div></div>
+   </div></div>`}).join(""):`<div class="empty">${n?"No student matches your search. Try a different name or roll number.":"No students yet. Select Add student to create the first record."}</div>`;
+}
+$("grid").addEventListener("click",e=>{
+  const card=e.target.closest(".card");if(!card)return;
+  const roll=card.dataset.roll,a=e.target.dataset.a;
+  if(a==="edit"){openForm(list.find(s=>s.roll===roll));return}
+  if(a==="del"){if(confirm("Delete this student record?")){list=list.filter(s=>s.roll!==roll);persist();render();toast("Student deleted")}return}
+  card.classList.toggle("flip");
+});
+$("grid").addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const card=e.target.closest(".card");if(!card)return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`rotateX(${(-y*14).toFixed(1)}deg) rotateY(${(x*14).toFixed(1)}deg)`;
+});
+$("grid").addEventListener("pointerout",e=>{const card=e.target.closest(".card");if(card&&!card.contains(e.relatedTarget))card.style.transform=""});
+function openForm(s){
+  editing=s?s.roll:null;$("dt").textContent=s?"Update student":"Add student";$("err").textContent="";
+  ["roll","name","java","dsa","dbms"].forEach(k=>$(k).value=s?s[k]:"");
+  $("roll").disabled=!!s;$("dlg").showModal();
+}
+$("add").onclick=()=>openForm();
+$("cancel").onclick=()=>$("dlg").close();
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const roll=$("roll").value.trim(),name=$("name").value.trim();
+  const marks=["java","dsa","dbms"].map(k=>$(k).value===""?NaN:Number($(k).value));
+  if(!roll||!name){$("err").textContent="Enter both a roll number and a name.";return}
+  if(marks.some(x=>isNaN(x)||x<0||x>100)){$("err").textContent="Marks must be numbers between 0 and 100.";return}
+  if(editing===null&&list.some(s=>s.roll.toLowerCase()===roll.toLowerCase())){$("err").textContent="That roll number already exists. Use a different one.";return}
+  const rec={roll,name,java:marks[0],dsa:marks[1],dbms:marks[2]};
+  if(editing!==null){list=list.map(s=>s.roll===editing?rec:s);toast("Student updated")}else{list.push(rec);toast("Student added")}
+  persist();$("dlg").close();render();
+});
+$("q").oninput=render;$("sort").onchange=render;
+$("theme").onclick=()=>{const d=document.documentElement,dark=matchMedia("(prefers-color-scheme:dark)").matches;
+  const cur=d.dataset.theme||(dark?"dark":"light");d.dataset.theme=cur==="dark"?"light":"dark"};
+render();
+</script>
+</body>
+</html>
